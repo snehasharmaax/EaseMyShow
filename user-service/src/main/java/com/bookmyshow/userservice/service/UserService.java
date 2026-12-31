@@ -36,10 +36,11 @@ public class UserService {
             throw new ApiException(HttpStatus.CONFLICT, "Email already registered.");
         }
 
-        User user = new User();
-        user.setName(request.getName());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        User user = User.builder()
+                .email(request.getEmail())
+                .name(request.getName())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .build();
 
         User savedUser = userRepository.save(user);
 
@@ -64,10 +65,11 @@ public class UserService {
 
     private void publishUserRegisterEvent(User user){
         try {
-            UserRegisterEvent event = new UserRegisterEvent();
-            event.setUserId(user.getId());
-            event.setName(user.getName());
-            event.setEmail(user.getEmail());
+            UserRegisterEvent event=UserRegisterEvent.builder()
+                    .email(user.getEmail())
+                    .name(user.getName())
+                    .userId(user.getId())
+                    .build();
 
             kafkaTemplate.send(USER_REGISTERED_TOPIC, objectMapper.writeValueAsString((event)));
             log.info("Published user.registered wvent for {}", user.getEmail());
@@ -77,13 +79,12 @@ public class UserService {
     }
 
     private AuthResponse mapToResponse(User user){
-        AuthResponse response = new AuthResponse();
-        response.setUserId(user.getId());
-        response.setName(user.getName());
-        response.setEmail(user.getEmail());
-        response.setAccessToken(jwtUtil.generateAccessToken(user.getEmail(), user.getId()));
-
-        return response;
+        return AuthResponse.builder()
+                .name(user.getName())
+                .email(user.getEmail())
+                .userId(user.getId())
+                .accessToken(jwtUtil.generateAccessToken(user.getEmail(), user.getId()))
+                .build();
     }
 }
 
