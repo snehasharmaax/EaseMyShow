@@ -28,6 +28,6 @@ public class UserController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody LoginRequest request) {
-        return ResponseEntity.ok(userService.login(request)
+        return ResponseEntity.ok(userService.login(request));
     }
 }

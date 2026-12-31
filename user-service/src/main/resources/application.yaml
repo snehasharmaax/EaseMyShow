@@ -1,3 +1,24 @@
 spring:
   application:
     name: user-service
+  datasource:
+    url: jdbc:mysql://localhost/bookmyshow_user_db?createDatabaseIfNotExist=true
+    username: springboot
+    password: 12345678
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port:8081
+
+jwt:
+  secret: jninainwu49iwjnisu@#@Q$rfhnuf8y48hnf
+  expiration-ms: 86400000
