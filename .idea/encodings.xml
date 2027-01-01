@@ -4,7 +4,7 @@
     <file url="file://$PROJECT_DIR$/ai-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/api-gateway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/booking-service/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/moive-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/movie-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/notification-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/payment-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/seat-service/src/main/java" charset="UTF-8" />
