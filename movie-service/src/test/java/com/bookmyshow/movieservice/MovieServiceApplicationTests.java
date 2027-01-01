@@ -1,10 +1,10 @@
-package com.bookmyshow.moiveservice;
+package com.bookmyshow.movieservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MoiveServiceApplicationTests {
+class MovieServiceApplicationTests {
 
 	@Test
 	void contextLoads() {

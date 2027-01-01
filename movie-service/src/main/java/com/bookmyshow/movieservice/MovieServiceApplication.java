@@ -1,13 +1,13 @@
-package com.bookmyshow.moiveservice;
+package com.bookmyshow.movieservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MoiveServiceApplication {
+public class MovieServiceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(MoiveServiceApplication.class, args);
+		SpringApplication.run(MovieServiceApplication.class, args);
 	}
 
 }
